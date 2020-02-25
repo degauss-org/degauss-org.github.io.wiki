@@ -8,16 +8,15 @@ Run:
 docker run --rm -v "$PWD":/tmp degauss/<name-of-image> <name-of-geocoded-file>
 ```
 
-Continuing with our usage example, if we wanted to calculate the median household income of each of the subjects' census tracts, we would use:
+Continuing with our usage example, if we wanted to calculate the distance to the nearest road and length of roads within a 400 m buffer for each subject:
 
 ```
 docker run --rm -v "$PWD":/tmp degauss/roads my_address_file_geocoded.csv
 ```
 
-Docker will emit some messages as it progresses through the calculations and will again write the file to the working directory with a descriptive name appended (in this case the distance to nearest primary and secondary roads and the length of primary and secondary roads within a 400 m buffer).
+Docker will emit some messages as it progresses through the calculations and will again write the file to the working directory with a descriptive name appended, in this case the distance to nearest primary (`dist_to_1100`) and secondary (`dist_to_1200`) roads and the length of primary (`length_1100`) and secondary (`length_1200`) roads within a 400 m buffer.
 
 Again, our output file will be written into the same directory as our input file.  In our example above, this will be called `my_address_file_geocoded_roads.csv`:
-
 
 | id  | address | lat | lon | dist_to_1100 | dist_to_1200 | length_1100 | length_1200 |
 | ------------- |-------------| -----| -----| -----| -----| -----| -----|
