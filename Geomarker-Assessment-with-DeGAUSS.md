@@ -8,7 +8,7 @@ Run:
 docker run --rm -v "$PWD":/tmp degauss/<name-of-image> <name-of-geocoded-file>
 ```
 
-Continuing with our usage example, if we wanted to calculate the distance to the nearest road and length of roads within a 400 m buffer for each subject:
+Continuing with our usage example, if we wanted to calculate the distance to the nearest road and length of roads within a 400 m buffer for each subject, we could use the [degauss/roads](https://degauss.org/roads/) image:
 
 ```
 docker run --rm -v "$PWD":/tmp degauss/roads my_address_file_geocoded.csv
