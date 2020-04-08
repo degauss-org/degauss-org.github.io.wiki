@@ -26,6 +26,19 @@ The long fix is to update Docker to utilize the institution's proxy, either thro
 
 Note that this wouldn’t necessarily require any of the PHI to be on the computer when its connected to non-proxied network. A workaround could be to connect to a different network to `docker pull` the image and then `docker run` after switching to the institutional network and adding the data back to the machine. Once an image is pulled, the container can be successfully run without internet access.
 
+## Windows Containers vs. Linux Containers
+
+### Problem 
+
+DeGAUSS (or `docker run hello-world`) returns an error along the lines of `no matching manifest for windows/amd64 in the manifest list entries`
+
+### Solution
+
+Switch Docker settings to use Linux Containers instead of Windows Containers. Follow these steps: 
+
+![](https://github.com/degauss-org/PEPR_example_workflow/blob/master/images/switch_to_linux_containers.png)
+screenshot from this [stackoverflow post](https://stackoverflow.com/questions/48066994/docker-no-matching-manifest-for-windows-amd64-in-the-manifest-list-entries)
+
 ## Microsoft Windows
 
 Please see the [page](https://github.com/degauss-org/degauss-org.github.io/wiki/Microsoft-Windows-Problems-and-Workarounds) dedicated to known issues and workarounds for using DeGAUSS on Microsoft Windows.
