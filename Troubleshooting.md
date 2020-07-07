@@ -26,6 +26,16 @@ The long fix is to update Docker to utilize the institution's proxy, either thro
 
 Note that this wouldn’t necessarily require any of the PHI to be on the computer when its connected to non-proxied network. A workaround could be to connect to a different network to `docker pull` the image and then `docker run` after switching to the institutional network and adding the data back to the machine. Once an image is pulled, the container can be successfully run without internet access.
 
+## Virtual Private Networks
+
+### Problem
+
+Docker container cannot read files from a host folder mounted via the volume (`-v`) flag. For DeGAUSS, this means that a container might not be able to find the input file and will error with `cannot open file 'my_address_file.csv': No such file or directory`.
+
+### Solution
+
+VPN clients (e.g., Cisco AnyConnect) disrupt the networking that Docker uses to talk to other containers and to the host file system, resulting in a failure to mount any host folders to any containers. Disable any Virtual Private Network (VPN) connection while running Docker and DeGAUSS to avoid this problem.
+
 ## Windows Containers vs. Linux Containers
 
 ### Problem 
