@@ -22,6 +22,8 @@ The Windows Command Line (`cmd`) does not support the `$PWD` environment variabl
 Alternatively, you can specify the full path to the folder, substituting `/` for `\`. For example: `-v 
 C:/Temp/docker_testing:/tmp`
 
+When using Windows PowerShell, by placing the `PWD` inside curly brackets, you are able to specify the current working directory. For example: `${PWD}`
+
 ## Docker Containers for Windows
 
 ### Problem 
