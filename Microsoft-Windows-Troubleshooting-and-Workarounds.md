@@ -24,7 +24,7 @@ The Windows Command Line (`cmd`) does not support the `$PWD` environment variabl
 Alternatively, you can specify the full path to the folder, substituting `/` for `\`. For example: `-v 
 C:/Temp/docker_testing:/tmp` or 
  
-`docker run --rm=TRUE -v //c/Users/Desktop://tmp degauss/cchmc_batch_geocoder my_address_file.csv`
+`docker run --rm=TRUE -v //c/Users/<your_username>/Desktop://tmp degauss/cchmc_batch_geocoder my_address_file.csv`
 
 When using Windows PowerShell, by placing the `PWD` inside curly brackets, you are able to specify the current working directory. For example: `${PWD}` or  
 
@@ -58,6 +58,29 @@ This error occurs because some Windows platforms cannot support the R code used 
 
 ![](https://github.com/degauss-org/PEPR_example_workflow/blob/master/images/docker_settings_cpu.png)
 
+## Insufficient Memory
+
+### Problem
+
+DeGAUSS seems to run without reporting any errors, but does not produce an output file. Intermediate directories (Rtmp..., cache, degauss_cache) directories are created, but the program seems to terminate prematurely.
+
+### Solution
+
+If using an older version of Docker built using the Hyper-V engine, you can allocate more memory to Docker to complete the task. From your Docker dashboard, navigate to the settings. Under "Resources" and "Advanced", adjust the slider to increase the amount of memory available to Docker. More information is available [here](https://docs.docker.com/docker-for-windows/), under "Resources".
+
+![](https://docs.docker.com/docker-for-windows/images/settings-resources.png)
+
+However, if your Docker is built using the WSL 2 engine, these options are not available. If you do not see the above screen, you will have to manually allocate more memory to Docker using the instructions found [here](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig), under "Configure global options with .wslconfig". 
+
+```
+[wsl2]
+kernel=C:\\temp\\myCustomKernel
+memory=4GB # Limits VM memory in WSL 2 to 4 GB
+processors=2 # Makes the WSL 2 VM use two virtual processors
+```
+
+More information about the WSL 2 version of Docker is provided [here](https://docs.docker.com/docker-for-windows/wsl/).
+
 ## No Windows 10
 
 ### Problem
@@ -69,6 +92,4 @@ The only computers available to use DeGAUSS are Windows machines that do not hav
 Install Docker Toolbox, which is a legacy supported solution to using Docker on systems that don't support Hyper-V: https://docs.docker.com/toolbox/toolbox_install_windows/
 
 After installation, double-click the Docker Quickstart icon on the Desktop to launch a pre-configured Docker toolbox terminal and proceed as usual.
-
-
 
