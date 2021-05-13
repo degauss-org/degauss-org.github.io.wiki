@@ -17,12 +17,18 @@ or DeGAUSS complains that it cannot find the `my_address.csv` file within the wo
 
 The point of the -v argument is to bind the current directory to the “/tmp” directory inside of the container so that the code inside can find the input files and write the output file back to the current working directory on the host platform.
 
-The Windows Command Line (`cmd`) does not support the `$PWD` environment variable and so instead of using that to specify the bind point (`-v $PWD:/tmp`) you will have to use a Command Line variable, `%cd`, for example: `-v %cd%:/tmp`.  
+The Windows Command Line (`cmd`) does not support the `$PWD` environment variable and so instead of using that to specify the bind point (`-v $PWD:/tmp`) you will have to use a Command Line variable, `%cd`, for example: `-v %cd%:/tmp` or 
+
+ `docker run --rm=TRUE -v "%cd%":/tmp degauss/pepr_roadways:0.3 my_address_file_geocoded.csv`
 
 Alternatively, you can specify the full path to the folder, substituting `/` for `\`. For example: `-v 
-C:/Temp/docker_testing:/tmp`
+C:/Temp/docker_testing:/tmp` or 
+ 
+`docker run --rm=TRUE -v //c/Users/Desktop://tmp degauss/cchmc_batch_geocoder my_address_file.csv`
 
-When using Windows PowerShell, by placing the `PWD` inside curly brackets, you are able to specify the current working directory. For example: `${PWD}`
+When using Windows PowerShell, by placing the `PWD` inside curly brackets, you are able to specify the current working directory. For example: `${PWD}` or  
+
+`docker run --rm -v ${PWD}:/tmp degauss/geocoder:3.0 my_address_file.csv`
 
 ## Docker Containers for Windows
 
